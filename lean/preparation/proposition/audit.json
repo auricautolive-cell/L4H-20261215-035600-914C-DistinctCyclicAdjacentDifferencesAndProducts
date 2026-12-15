@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空集、单元素、二元素及三元素集都不触发后件。最小大小为 4，无最大值。n=4 的部分集合可用，例外由独立前件判断。",
+      "clause": "real-set-and-size",
+      "conclusion": "将纸面的 n 替换为 A.card 后，全称的载体与大小测试逐个相同，因而规定完全相同的存在性义务范围。",
+      "definitions": "Finset ℝ 表示元素不重复的有限实数集，A.card 是元素个数。纸面的每个有限集合都可作为这样的 Finset，反向取 Finset 的实数成员集即可。",
+      "dependencies": "依赖 Finset 的唯一成员计数、严格自然数序及复用 A.card 给 Fin 提供大小。重列纸面集合时，成员重复不得重复计数。",
+      "hypotheses": "大小前件是严格的 3 < A.card。非零与四元例外由同一 A 的另外两项前件限定。集合成员可为负或为非整数。",
+      "nonvacuity": "A={1,2,4,9} 的基数为 4，各元素非零且全正，满足前件。A={1,2,4} 只有三个不同元素，故前件为假。",
+      "quantifiers": "先全称量化 A，满足 n=|A|>3、非零性及例外前件后，才对当下的 A 要求 ∃a。纸面的 n 由集合大小唯一确定，Lean 以 A.card 直接在后续条件与值域中复用这个 n。",
+      "scope_and_credit": "README 第 13 行、Target 第 4 行和中文登记的集合与大小条件对应孙智伟猜想 3.10(ii) 在第 12 页末的首句。3.10(i) 的 n>2 属于另一问。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "含有 0 的四元集合 {0,1,2,3} 被此条排除，适用于任何更大基数。含负数的集合 {−1,2,4,9} 可满足本条及全体前件。",
+      "clause": "nonzero-members",
+      "conclusion": "若 a 枚举 A，则 ∀i，a(i)≠0，由此 P(i)≠0。因为相邻位置不同且 a 为双射，D(i) 也非零。两类值仍需分别通过全边单射检验。",
+      "definitions": "∀ x ∈ A 是有界全称，等价于 0∉A。Finset 自身保证不同成员各计一次，实数的 0 与纸面的零相同。",
+      "dependencies": "Finset 成员关系限定量词，实数的零和不等关系解释元素限制。后件中成员子类型与双射把相同限制传给每个位置的值。",
+      "hypotheses": "零禁令约束 A 的成员。n>3 及例外排除另外检验。同号、异号及非整数的非零成员均可取。",
+      "nonvacuity": "对 A={−1,2,4,9} 取循环 (−1,2,4,9)，全部成员非零，差 (−3,−2,−5,10) 与积 (−2,8,36,−9) 各自互异。",
+      "quantifiers": "给定 A 后，对每个 x∈A 要求 x≠0，即 ∀x:ℝ，x∈A → x≠0。这个成员全称是外层 A 的前件，先于选取循环排列。",
+      "scope_and_credit": "README 第 13 行与 Target 第 4 行均保留原文的 nonzero，管理中文对应非零。该条件由孙智伟在猜想 3.10(ii) 首句提出。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A={−2,−1,1,2} 被排除。全正的四元集合 {2,3,4,6} 仍合格。五元 {1,−2,2,−3,3} 和六元 {−1,1,−2,2,−3,3} 都因基数不为 4 而合格。",
+      "clause": "four-member-exception",
+      "conclusion": "纸面的 unless 与 Target 的否定前件对同一类 A 免除存在性义务。对排除子域本身，目标没有成功或失败的结论。",
+      "definitions": "逐点等价式 x∈A ↔ (x=s ∨ x=−s ∨ x=t ∨ x=−t) 等价于 A={s,−s,t,−t}。左右两向同时保证覆盖全部 A 成员与四个列出值。",
+      "dependencies": "以 Finset 成员外延性对齐集合等号，以实数负号解释 ±，由基数 4 和无零性推出恰有两对不同的非零相反数。",
+      "hypotheses": "A 已满足 |A|≥4 和 0∉A。若例外成立，则 s,t 均非零且 s≠t、s≠−t，因为重合会使右侧达不到四个元素。这些约束已由基数和成员等价给出。",
+      "nonvacuity": "五元循环 (1,−2,2,−3,3) 的差为 (3,−4,5,−6,2)，积为 (−2,−4,−6,−9,3)。六元循环 (−1,1,−2,2,−3,3) 的差为 (−2,3,−4,5,−6,4)，积为 (−1,−2,−4,−6,−9,−3)。两例每个列表各自无重复。",
+      "quantifiers": "外层固定 A。只有 |A|=4 且存在实数 s,t，使 ∀x∈ℝ 的成员等价式成立时，例外成立。取整个合取的否定作为前件。|A|=4 时，该前件要求每对 s,t 都无法完整描述 A。",
+      "scope_and_credit": "README 第 13 行和 Target 第 5–6 行对应孙智伟在第 13 页首段的唯一例外。第 12 页 3.10(i)(b) 与 (c) 的五元和六元例外仅约束该问。https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小有效大小时域为 Fin 4，恰好四个位置。不同旋转可以给同一个循环不同的线性记录。存在量词不要求见证唯一，也不要求事先统一选定顺序。",
+      "clause": "circular-enumeration",
+      "conclusion": "由纸面的完整排列和索引换位得到 Lean 中的双射。由 Lean 双射的满射性得到纸面所需的全体成员，由单射性得到无重复。后继给出排列的循环结构。",
+      "definitions": "Fin A.card 的位置恰有 n 个。等价类型 ≃ 表示位置与 A 的成员子类型之间的双射。去除成员证明得到对应实数值，纸面用下标 1 至 n 书写这些值。",
+      "dependencies": "依赖 finset 基数、有限位置、成员子类型及 Equiv 的单射与满射。finRotate 在位置上指定逐步遍历的方向和闭合。",
+      "hypotheses": "先给定 n>3、全体成员非零且通过四元例外测试的 A。双射要求每个成员恰出现一次。选起点只给循环一个编号，题设没有指定首末元素。",
+      "nonvacuity": "A={1,2,4,9} 可将位置 0,1,2,3 依次映到 1,2,4,9。该映射有逆且每个成员出现一次，两个边值列表也各自互异。",
+      "quantifiers": "对每个合格的 A，在它的所有双射枚举中存在至少一个 a。存在量词在 ∀A 及三项前件之后，见证可以随 A 变化，并在同一个后件中供两项互异性使用。",
+      "scope_and_credit": "README 第 5 行、Target 第 7 行与中文登记均保留孙智伟第二问中存在一项由全部元素组成的圆排列。别题 3.9 的指定端点属于它自己的整数排列。https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=4 时位置跟随 0→1→2→3→0。只数线性相邻边会漏掉 3→0。例如 (2,4,3,6) 的前三个积 (8,12,18) 互异，闭合积 6·2=12 使全边积重复。",
+      "clause": "closing-edge",
+      "conclusion": "每个值函数取 n 条边，包含末位回首位。把源排列按 0 起始编码或逆向读回时，边的起点和终点逐个一致。",
+      "definitions": "用零起始索引时，finRotate n i 在 i<n−1 时为 i+1，在 i=n−1 时为 0。按一开始编号，终点就是紧下一项或首项，于是最后两值为 aₙ−a₁、aₙa₁。",
+      "dependencies": "静态读到 Mathlib/Logic/Equiv/Fin/Rotate.lean 的 finRotate_of_lt、finRotate_last 与 finRotate_apply。前两条分别给非末位和值为零的末位后继，最后一条给 Fin 模加一形式。位置换算将这些等式对应到纸面的闭合。",
+      "hypotheses": "n≥4 保证有限位置有不同的首、末位置。完整枚举使这条闭合边与其余边一同进入两个值函数。没有对首位或末位的数值指定。",
+      "nonvacuity": "循环 (2,3,6,4) 的非闭合差是 (−1,−3,2)，闭合差 4−2=2 使有向差重复。在正例 (1,2,4,9) 中闭合差为 8、闭合积为 9，均与同列表其他值不同。",
+      "quantifiers": "给定 a，边的起点遍历全部 i:Fin n。通过 i↦i+1 的标签换算，它们一一对应纸面的 1≤i≤n。两项单射都比较任意两个这样的边索引。",
+      "scope_and_credit": "README 第 5 行把孙智伟在第 13 页列出的两种首尾项写成统一的循环约定。管理中英文均给出相同索引范围，Target 第 8–9 行均用同一后继。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "闭合位置用 aₙ−a₁。n=4 时 (2,3,6,4) 中第三和第四条边都取差 2。循环 (1,2,5,4) 的差 (−1,−3,1,3) 有四个不同值，取绝对值会产生重复。",
+      "clause": "directed-differences",
+      "conclusion": "该项精确给出纸面的 n 个有向差两两互异。整个循环反向会统一变号并重排边，所以单射性在反向下保持。Target 本身逐边使用原文写明的减法方向。",
+      "definitions": "D(i)=a(i)−a(suc(i))，用当前值减后继值，取实数差的带符号数值。a 的成员证明由 .val 去除，差仍在 ℝ 中。",
+      "dependencies": "依赖实数减法、成员投影、按位置的循环后继及 Function.Injective 展开。全环反向的论证还使用实数变号为双射。",
+      "hypotheses": "a 是见证同一个 A 的完整双射，suc 为正向后继并包含末位回首位。符号、大小及绝对值都不构成额外前件。",
+      "nonvacuity": "A={1,2,4,9} 的递增循环给 (−1,−2,−5,8)，四值都不同。A={2,3,4,6} 的循环 (2,4,3,6) 给 (−2,1,−3,4)，此条也成立，但该循环的积存在重复。",
+      "quantifiers": "固定合格 A 及候选排列 a，对每对位置 i,j∈Fin n 要求 D(i)=D(j)→i=j。这等价于每对不同位置的有向差值不同。",
+      "scope_and_credit": "README 第 5 行、Target 第 8 行和管理中文的有向相邻差保留孙智伟 3.10(ii) 的差式。原根条件属于该文其他猜想。https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=4 时 (2,4,3,6) 的第二和第四项均为 12。符号也影响积，五元正例 (1,−2,2,−3,3) 出现四个负积和一个正积，均可接受。",
+      "clause": "adjacent-products",
+      "conclusion": "Target 当且仅当从这个排列的 n 条边各取一个实数积且没有重复时满足本项。实数乘法交换性令反向循环只重排积。",
+      "definitions": "P(i)=a(i)·a(suc(i)) 是相邻两成员的实数积。尤其 P(n−1)=a(n−1)·a(0) 以零起始计数，等于纸面的 aₙa₁。",
+      "dependencies": "依赖同一枚举及后继、实数乘法、成员投影及单射谓词。正反向对应只用边的编号换算，毋需引入其它运算。",
+      "hypotheses": "所有相邻实数成员非零，因此积非零。可含负积。要求按每个起点识别边，互异性等价于取值集合具有 n 个元素。",
+      "nonvacuity": "A={1,2,4,9} 的递增循环给出积 (2,8,36,9)。A={2,3,4,6} 的 (2,3,6,4) 给出积 (6,18,24,8)，本项成立而有向差失败。",
+      "quantifiers": "对给定的同一个 a，对所有 i,j∈Fin n 要求 P(i)=P(j)→i=j，两项互异性的量词都覆盖末位位置。",
+      "scope_and_credit": "README 第 5 行、Target 第 9 行与管理双语题面对应孙智伟 3.10(ii) 第 13 页列出的实数积及闭合积。https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "该反例落在 n=4 的最低有效大小，四个正成员无法成两对相反数。第二个代表通过积条件，第三个代表通过差条件，所以分别选两套排列会改变断言。最小大小也有两项共同成立的集合。",
+      "clause": "one-witness-for-both",
+      "conclusion": "取合格 A={2,3,4,6}。旋转至以 2 开头不会改变各列表的单射性，之后只有 3!=6 种次序。若以模 4 的零起始索引反向读成 bᵢ=a₋ᵢ，则 D_b(i)=−Dₐ(−i−1)，P_b(i)=Pₐ(−i−1)，故可每个反向配对取一个。三个代表的差与积分别是 (2,3,4,6) 给 (−1,−1,−2,4) 与 (6,12,24,12)，(2,3,6,4) 给 (−1,−3,2,2) 与 (6,18,24,8)，(2,4,3,6) 给 (−2,1,−3,4) 与 (8,12,18,12)。三类分别在两项、差、积上失败，穷尽所有循环，否证全称断言。",
+      "definitions": "Dₐ、Pₐ 使用同一个边后继。单射条件在每个列表内部比较，跨列表相等不引发失败。一次共同成立即可为该 A 提供存在见证。",
+      "dependencies": "共同绑定来自 Lean 的存在量词与合取。反例的穷尽依赖双射、旋转和反向重编号保持单射性、实数变号可逆及乘法交换性。所有反例涉及的值均可用整数精确计算。",
+      "hypotheses": "先固定满足实数域、严格大小、非零及例外限制的集合，再考虑 a。两项条件同时施加，无固定第一项或最后一项，也不允许省略闭合边。",
+      "nonvacuity": "A={1,2,4,9} 的同一循环给 (−1,−2,−5,8) 与 (2,8,36,9)。两项都通过，且数值 8 同时出现在差表和积表，验证各自互异的含义。",
+      "quantifiers": "完整顺序为 ∀A，合格(A) → ∃a，Injective(Dₐ) ∧ Injective(Pₐ)。合取的两项共享 a，两个单射各带各自任意位置对的全称。",
+      "scope_and_credit": "同一见证源于孙智伟猜想 3.10(ii) 原句的同一 circular permutation，README 公开邀请证明或否证。反例由本次整理的实现回执记录，本席重算六种定首次序。原文的作者归功适用于猜想，外部反例优先权仍待证实。https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42da49faa9e9afa4178904b39fa9d7f4600f362fe263760bde66455b5a1a1185",
+  "repository": "lean4human/L4H-20261215-035600-914C-DistinctCyclicAdjacentDifferencesAndProducts",
+  "reviewer_operation": "site-review-p2_bEXQSq4GN9JDwDgdPjUQK-t_PzXgBtUsQjsWrEu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 共 19 页，重算 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 和实现回执相符。首页核对作者 Zhi-Wei Sun、篇名 Some new problems in additive combinatorics、期刊卷期 36 (2019), no. 2、书目页码 134–155、arXiv:1309.1679v9 [math.NT] 及 2020-03-02 版次日期。管理登记使用 arXiv DOI 10.48550/arXiv.1309.1679。固定 PDF 页码与印刷页码在本题出处均为 12–13，提出日期来自猜想题注 2013-09-22。第二问从 PDF 第 12 页底部起，在第 13 页首段写毕，paper.txt 行 527–528、532–534。配套 paper.txt 的 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a。source-item.json 与实现回执的全题引文所录两个分支经去除换行及数学排版差异后，均与原文相符。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13\n\n第 12 页 515–525 行的 3.10(i) 对 n>2 个不同的非零实数组成的每个集合，寻找一个排列，使全部 n 个循环相邻和、全部 n 个循环相邻积各自互异。该问的三类例外为 n=4 且 A={±s,±t}，n=5 且 A={r,±s,±t}，n=6 且 A={±r,±s,±t}。3.10(ii) 对 n>3 的集合用带符号的相邻差替代相邻和，保留积的同排列要求，并仅列出四元例外。标题、管理定位、引文角色与冻结公式均指明只登记第二问。第 13 页 536–538 行的备注 3.10 证明第 (i) 问中 A={1,…,n} 且奇 n≥3 的情形。自然顺序的非闭合和为依次递增的奇数，闭合和 n+1 为偶数，非闭合积 k(k+1) 为严格递增的偶数，闭合积 n 为奇数。备注给出部分证明，且未另行提出独立问题。https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13\n\n有限域原根及固定端点可由同文相邻题目核辨。猜想 3.5(i) 中 q>7，对整个 𝔽_q 排列，要求循环相邻和值生成乘法群。3.5(ii) 的素数 p=2n+1 下，在 {1,…,n} 上分别要求循环相邻和全是原根（p>19）或循环有向差全是原根（p>13），分别提出存在性。3.8 对大小 q>7 的有限域及任意 a₀∈𝔽_q，要求枚举 𝔽_q×，所有移位边积 a₀+aᵢaᵢ₊₁ 含闭合项均生成 𝔽_q×，即乘法阶为 q−1。质数域的原根指同一生成条件。3.9 对正整数 n 且 n∉{2,4}，排列 {0,…,n} 并固定 i₀=0、iₙ=n，含闭合项的 n+1 个和分别与 n−1 和 n+1 互素。固定论文目录中的 3.9 档案归属于该题。3.10(ii) 的数据域是有限非零实数集合，各边性质是在 ℝ 中取值单射，循环首末元素均由见证决定。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13\n\n管理快照 admin-current.json 等于 registered-context.json 的 body，永久题号为 L4H-20261215-035600-914C-DistinctCyclicAdjacentDifferencesAndProducts，内部编号为 6b20ba50de896e54160f914c。coordinates.json 与 review-context.json 一致，也与去除操作标识的 review-entry.original.json 一致，冻结审核状态 awaiting_review，修订 1，来源提交 c1143a95d0b611ec997304df0b6fe63c8fb5895f。README 第 1、5、9、13 行对应管理主字段和英文译本的标题、陈述、引文与假设。中文题面同样限定任取大于三个互不相同的非零实数，四元两对相反数例外，取全部元素的一个循环排列，用当前项减下一项，纳入首尾边，要求两类值在同一排列中各自两两互异。中文标题与引文的分问、日期及续页定位一致。\n\n具名原发布稿、后续保存的发布请求及管理内容的核心题面、翻译文本、Lean 字段、登记及引文一致。保存请求相对原发布稿更新了代理披露，管理快照的两个语言对象还增加了 subjects。Target.lean 与管理 leanStatement 解码后的 UTF-8 字节一致，包含末尾换行。重算目标 SHA-256 为 117e1995f0c0ba4d9d1c95b14697f56f86961ca341ba923ac3ce6eca3c0e1e76，与冻结坐标及实现回执一致。README 文件的 SHA-256 为 ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5。\n\n两向对应如下。对纸面的合格 A，取同成员 Finset，令 n=A.card。将纸面 aₖ 对应到 Lean 位置 k−1，并以成员证明构造容许的值子类型。纸面每个元素恰出现一次，因此得到双射。finRotate 的普通后继及末位回零逐条保留差与积，纸面的两组两两互异便给出两项 Function.Injective。反向按 Fin n 的升序读取双射的实数值，得到完整的 n 项圆排列。每个不同边索引对应不同位置，应用两项单射得到纸面的两类互异。集合外延捕捉四元例外，故两向都只要求原文列入的集合。定义闭合的 Prop 保留原断言的全称存在形式，题面邀请证明或否证恰与此对应。此处是静态语义审查，finRotate 的两类后继直接以本地已有的 Mathlib 源定义和定理核读。\n\n管理唯一文献的角色为 original-conjecture，提议者孙智伟、提出年 2013、来源版次年 2020，URL 落在原问起始的第 12 页，文字定位跨到第 13 页首段。期刊年为 2019。组合数学、研究论文、猜想及 open-question 登记描述原题形式。本题的 priorCredit 指向本次整理的随附评估，具名实现回执确实记录了 {2,3,4,6} 的反例。本席独立核对了定首后的六个排列，以及旋转和反向足以穷尽所有循环的理由。反例的外部发表与优先权未由固定材料建立，管理引文未登记公开先解或 Lean 核验证明。本次裁定是批准题面、目标与引文对应，数学上该断言由回执所列反例否证。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13",
+  "source_digest": "ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5",
+  "target_id": "proposition"
+}

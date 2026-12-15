@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a set of $n>3$ distinct nonzero real numbers.",
+      "id": "real-set-and-size",
+      "lean_fragment": "∀ (A : Finset ℝ), 3 < A.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct nonzero real numbers",
+      "id": "nonzero-members",
+      "lean_fragment": "(∀ x ∈ A, x ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exclude the case $n=4$ with $A=\\{\\pm s,\\pm t\\}$ for real $s,t$.",
+      "id": "four-member-exception",
+      "lean_fragment": "¬ (A.card = 4 ∧ ∃ s t : ℝ,\n         ∀ x : ℝ, x ∈ A ↔ x = s ∨ x = -s ∨ x = t ∨ x = -t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a circular permutation $(a_1,\\ldots,a_n)$ of all its elements.",
+      "id": "circular-enumeration",
+      "lean_fragment": "∃ a : Fin A.card ≃ {x : ℝ // x ∈ A},",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a_{n+1}=a_1$. For $1\\le i\\le n$",
+      "id": "closing-edge",
+      "lean_fragment": "finRotate A.card i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the directed differences $a_i-a_{i+1}$ are pairwise distinct",
+      "id": "directed-differences",
+      "lean_fragment": "(Function.Injective fun i : Fin A.card => (a i).val - (a (finRotate A.card i)).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the products $a_i a_{i+1}$ are pairwise distinct in the same permutation.",
+      "id": "adjacent-products",
+      "lean_fragment": "(Function.Injective fun i : Fin A.card => (a i).val * (a (finRotate A.card i)).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $A$, there is a circular permutation $(a_1,\\ldots,a_n)$ of all its elements. Set $a_{n+1}=a_1$. For $1\\le i\\le n$, the directed differences $a_i-a_{i+1}$ are pairwise distinct, and the products $a_i a_{i+1}$ are pairwise distinct in the same permutation.",
+      "id": "one-witness-for-both",
+      "lean_fragment": "∃ a : Fin A.card ≃ {x : ℝ // x ∈ A},\n      (Function.Injective fun i : Fin A.card => (a i).val - (a (finRotate A.card i)).val) ∧\n      (Function.Injective fun i : Fin A.card => (a i).val * (a (finRotate A.card i)).val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c1143a95d0b611ec997304df0b6fe63c8fb5895f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks for a single ordering that meets both conditions and counts the edge from the last entry back to the first.",
+      "credit": "Zhi-Wei Sun posed the conjecture. The intake assessment records a counterexample, and the audit checks it by exhausting the circular orders.",
+      "motivation": "Can every eligible set of distinct nonzero real numbers be arranged around a circle so that the directed differences are all distinct and the adjacent products are all distinct?",
+      "statement": "Prove or disprove the following assertion. For every such $A$, there is a circular permutation $(a_1,\\ldots,a_n)$ of all its elements. Set $a_{n+1}=a_1$. For $1\\le i\\le n$, the directed differences $a_i-a_{i+1}$ are pairwise distinct, and the products $a_i a_{i+1}$ are pairwise distinct in the same permutation.",
+      "title": "Sun’s Conjecture 3.10(ii) on distinct cyclic adjacent differences and products"
+    },
+    "zh": {
+      "contribution": "冻结命题要求同一个排列满足两项互异条件，两项都计入从末项回到首项的边。",
+      "credit": "孙智伟提出了这项猜想。本次整理的评估记录给出了一个反例，审核逐一核算了循环排列。",
+      "motivation": "给定一组满足题设的互不相同的非零实数，能否把它们排成一圈，使有向相邻差各不相同，相邻积也各不相同？",
+      "statement": "证明或否证下述断言。对每个这样的 $A$，都存在一个由全部元素组成的循环排列 $(a_1,\\ldots,a_n)$。令 $a_{n+1}=a_1$，则对 $1\\le i\\le n$，有向相邻差 $a_i-a_{i+1}$ 两两互异，且同一排列中的相邻积 $a_i a_{i+1}$ 也两两互异。",
+      "title": "孙智伟猜想 3.10(ii) 关于循环相邻差与相邻积各自互异"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-035600-914C-DistinctCyclicAdjacentDifferencesAndProducts",
+  "review_scope": {
+    "boundary_cases": "n≤3 均无法满足前件，最小有效大小为 4，且在该大小只排除两对相反数的集合。含零的 A 在任何大小均被排除。n=5、6 的对称集合仍可进入第 (ii) 问，且 n 没有上界。首项的前一项为末项，所以边的总数为 n。",
+    "correspondence": {
+      "conclusion": "对每个满足前件的 A，存在同一个位置到 A 的双射 a，使 D 和 P 各自单射。证实或否证的是这个全称存在断言。数学反例取 A={2,3,4,6}，所有循环排列均至少违反一个单射条件。",
+      "correspondence": "README 第 5、13 行逐字对应管理主字段与英文登记，中文登记用相同的域、严格下界、例外、闭合公式、减法方向及同一见证。Target 第 4–7 行对应外层全称、前件和内层双射见证，第 8–9 行在该见证下使用循环后继及两项单射。管理端解码的 Lean 字节与冻结目标一致。",
+      "definitions": "令 n=|A|，n>3。以 0,…,n−1 编号，suc(i)=(i+1) mod n。A 的循环排列由位置与集合成员的双射 a 给出。每个位置定义 D(i)=a(i)−a(suc(i)) 和 P(i)=a(i)·a(suc(i))。函数单射的含义是每个函数都满足 ∀i,j，值相等蕴含 i=j。例外中的 {±s,±t} 表示恰由 s、−s、t、−t 组成的集合。",
+      "hypotheses": "A 是有限实数集合，|A|>3，且 ∀x∈A，x≠0。有效的 A 还满足 ¬(|A|=4 ∧ ∃s,t∈ℝ，A={s,−s,t,−t})。有限集合保证元素互不重复。非零性允许负数。题设无固定的首末值、素性或有限域条件。",
+      "reviewer": "site-review-p2_bEXQSq4GN9JDwDgdPjUQK-t_PzXgBtUsQjsWrEu0",
+      "scope": "此永久题号覆盖猜想 3.10(ii)。同一猜想的第 (i) 问另以 n>2 的非零实数集合为域，要求循环相邻和与积各自互异，列出三类例外。备注 3.10 给出第 (i) 问的一族实例。有限域原根与固定数字端点出现在别题。https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13",
+      "source_statement": "孙智伟《Some new problems in additive combinatorics》猜想 3.10(ii)，题注日期 2013-09-22。按固定 PDF 的换行和记号归一，第二问为 “For any set A of n > 3 distinct nonzero real numbers, there is a circular permutation (a₁, a₂, …, aₙ) of all the elements of A such that the n adjacent differences a₁−a₂, a₂−a₃, …, aₙ₋₁−aₙ, aₙ−a₁ are pairwise distinct, and that the n adjacent products a₁a₂, a₂a₃, …, aₙ₋₁aₙ, aₙa₁ are also pairwise distinct, unless |A| = 4 and A has the form {±s, ±t}.” https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=13"
+    },
+    "dependencies": "Target 只导入 Mathlib，使用 Finset 的基数与成员关系、Fin、双射、实数减法和乘法、Function.Injective 及 finRotate。Mathlib 的 finRotate_of_lt 与 finRotate_last 确认非末位加一和末位回零，精确连接两个编号约定。源文对应依赖有限集合的枚举等价与索引重编号。",
+    "domains": "A : Finset ℝ。n=A.card : ℕ，a 的位置类型为 Fin n，值类型为 {x : ℝ // x ∈ A}，去掉成员证明后取实数差与积。例外参数 s,t 属于 ℝ。对边与边的比较在两项单射中均遍历 Fin n。",
+    "nonvacuity": "A={1,2,4,9} 在最小有效大小上满足全部前件。循环 (1,2,4,9) 的差为 (−1,−2,−5,8)，积为 (2,8,36,9)，都是单射。另一个同样合格的四元素集合 {2,3,4,6} 的所有循环都失败，说明全称断言确有反例。",
+    "preparer": "site-publication-c1143a95d0b611ec997304df0b6fe63c8fb5895f",
+    "reviewer": "site-review-p2_bEXQSq4GN9JDwDgdPjUQK-t_PzXgBtUsQjsWrEu0",
+    "source_sha256": "ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5",
+    "target_digest": "117e1995f0c0ba4d9d1c95b14697f56f86961ca341ba923ac3ce6eca3c0e1e76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "pp. 12–13, Conjecture 3.10(ii), continuing at the top of p. 13.",
+    "path": "README.md",
+    "prior_credit": "The counterexample established during this intake is recorded in the accompanying assessment.",
+    "revision": "c1143a95d0b611ec997304df0b6fe63c8fb5895f",
+    "sha256": "ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5"
+  },
+  "source_digest": "ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5",
+  "sources": {
+    "README.md": {
+      "sha256": "ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Finset ℝ), 3 < A.card → (∀ x ∈ A, x ≠ 0) →\n    ¬ (A.card = 4 ∧ ∃ s t : ℝ,\n         ∀ x : ℝ, x ∈ A ↔ x = s ∨ x = -s ∨ x = t ∨ x = -t) →\n    ∃ a : Fin A.card ≃ {x : ℝ // x ∈ A},\n      (Function.Injective fun i : Fin A.card => (a i).val - (a (finRotate A.card i)).val) ∧\n      (Function.Injective fun i : Fin A.card => (a i).val * (a (finRotate A.card i)).val)\n",
+    "state": "preparing",
+    "target_digest": "117e1995f0c0ba4d9d1c95b14697f56f86961ca341ba923ac3ce6eca3c0e1e76"
+  },
+  "target_id": "proposition"
+}
