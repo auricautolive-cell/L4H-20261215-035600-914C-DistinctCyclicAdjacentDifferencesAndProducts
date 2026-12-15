@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-035600-914C-DistinctCyclicAdjacentDifferencesAndProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "117e1995f0c0ba4d9d1c95b14697f56f86961ca341ba923ac3ce6eca3c0e1e76",
+      "source": {
+        "revision": "c1143a95d0b611ec997304df0b6fe63c8fb5895f",
+        "path": "README.md",
+        "sha256": "ff26edee84b1139fdc1d3ba38cf3de1f5447858cb2a1027aad2c0c96077305c5",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "pp. 12–13, Conjecture 3.10(ii), continuing at the top of p. 13.",
+        "prior_credit": "The counterexample established during this intake is recorded in the accompanying assessment."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following assertion. For every such $A$, there is a circular permutation $(a_1,\\ldots,a_n)$ of all its elements. Set $a_{n+1}=a_1$. For $1\\le i\\le n$, the directed differences $a_i-a_{i+1}$ are pairwise distinct, and the products $a_i a_{i+1}$ are pairwise distinct in the same permutation.",
+          "title": "Sun’s Conjecture 3.10(ii) on distinct cyclic adjacent differences and products",
+          "value": "The simultaneous collision constraints on directed differences and products can be analyzed by tracking which pairs appear as edges of a cycle."
+        },
+        "zh": {
+          "statement": "证明或否证下述断言。对每个这样的 $A$，都存在一个由全部元素组成的循环排列 $(a_1,\\ldots,a_n)$。令 $a_{n+1}=a_1$，则对 $1\\le i\\le n$，有向相邻差 $a_i-a_{i+1}$ 两两互异，且同一排列中的相邻积 $a_i a_{i+1}$ 也两两互异。",
+          "title": "孙智伟猜想 3.10(ii) 关于循环相邻差与相邻积各自互异",
+          "value": "通过考察循环排列的边，研究有向相邻差与相邻积同时互异的条件。"
+        }
+      }
+    }
+  }
 }
